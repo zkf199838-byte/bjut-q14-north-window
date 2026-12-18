@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1f29">
+<title>Q14 北窗也能晒到太阳吗？｜建筑环境学微课</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='24' cy='11' r='7' fill='%23f6c87a'/%3E%3Cpath d='M2 27Q20 6 38 27Q20 32 2 27M5 33H35' stroke='%230c202a' fill='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{
+ --bg:#0b1e28;--panel:#102936;--paper:#faf8f1;--card:#fffef9;--ink:#15303b;--muted:#4f6870;
+ --line:#d6deda;--blue:#145668;--gold:#f6c87a;--warm:#b54a17;--ivory:#faf6ea;
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ivory);line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation}
+.shell{max-width:760px;margin:0 auto;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+
+/* Top hero & video card */
+.hero{padding:20px 18px 24px;background:radial-gradient(ellipse 90% 60% at 70% 0%,rgba(246,200,122,.16),transparent 65%),linear-gradient(180deg,#0c222d,#091922)}
+.kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#ffd898;letter-spacing:.08em;margin-bottom:8px}
+.kicker span:last-child{color:#a8c1c5;letter-spacing:.03em}
+.hero h1{font-size:clamp(22px,6vw,30px);font-weight:700;line-height:1.3;color:#fff8ea;letter-spacing:.02em}
+.hero h1 b{color:var(--gold);margin-right:6px;font-family:Georgia,serif}
+.hero-sub{font-size:13.5px;color:#bdd2d5;margin-top:6px;line-height:1.6}
+
+.video-box{margin-top:16px;border-radius:12px;overflow:hidden;background:#051016;border:1px solid rgba(235,214,172,.28);box-shadow:0 14px 36px rgba(2,10,16,.55)}
+.video-box video{display:block;width:100%;aspect-ratio:16/9;background:#051016;object-fit:contain}
+.video-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;background:#0e2531;border-top:1px solid rgba(210,228,226,.14);flex-wrap:wrap}
+.video-meta{font-size:12.5px;color:#c7dadc}
+.cta-lab{background:linear-gradient(135deg,#fad694,#efb85b);color:#10252f;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(242,184,91,.28);transition:transform .16s,box-shadow .16s}
+.cta-lab:active{transform:translateY(1px)}
+.cta-lab.pulse{animation:pulse 1.6s ease-in-out 3}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(248,205,122,.65)}50%{box-shadow:0 0 0 10px rgba(248,205,122,0)}}
+
+/* Interactive synced dialogue transcript */
+.cues-box{margin-top:14px;background:rgba(16,42,54,.85);border:1px solid rgba(196,222,224,.16);border-radius:10px;overflow:hidden}
+.cues-box summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:13.5px;font-weight:600;color:#ffe2ac;display:flex;align-items:center;justify-content:space-between}
+.cues-box summary::-webkit-details-marker{display:none}
+.cues-box summary small{font-weight:400;color:#9eb9be;font-size:12px}
+.cues-list{max-height:220px;overflow-y:auto;border-top:1px solid rgba(196,222,224,.14);padding:6px 8px}
+.cue{width:100%;justify-content:flex-start;text-align:left;padding:7px 9px;border-radius:7px;font-size:13px;line-height:1.5;color:#d2e2e4;align-items:flex-start;gap:8px}
+.cue:hover,.cue.on{background:rgba(246,200,122,.16);color:#fff8e6}
+.cue b{flex-shrink:0;font-size:11.5px;padding:1px 6px;border-radius:4px;background:rgba(255,255,255,.1);color:#ffd590;margin-top:2px}
+.cue.on b{background:var(--gold);color:#10252f}
+.cue time{margin-left:auto;font-size:11.5px;color:#8eadb3;flex-shrink:0;font-variant-numeric:tabular-nums;margin-top:2px}
+
+/* Section 2: Q14 North Window Interactive Experiment (Cream editorial studio) */
+.studio{background:var(--paper);color:var(--ink);border-radius:18px 18px 0 0;padding:20px 16px 26px;margin-top:6px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head h2{font-size:20px;font-weight:700;color:#11313e;display:flex;align-items:center;gap:8px}
+.sec-head h2 span{font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;background:#e8f0ed;color:#145566}
+.season-seg{display:inline-flex;background:#e4ece9;padding:3px;border-radius:8px;gap:2px}
+.season-seg button{padding:5px 14px;border-radius:6px;font-size:13.5px;font-weight:600;color:#355661}
+.season-seg button[aria-pressed=true]{background:#144d5e;color:#fff9ec;box-shadow:0 2px 6px rgba(10,40,52,.2)}
+
+.room-card{border-radius:12px;overflow:hidden;background:#1a2b34;border:1px solid #cbd6d3;box-shadow:0 8px 24px rgba(15,44,58,.12)}
+.room-canvas-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#1c2d36}
+#room-cv{display:block;width:100%;height:100%}
+.room-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;background:#faf8f1;border-top:1px solid var(--line);font-size:13px;color:#2c4a55}
+#stage-guide{font-weight:520;line-height:1.45}
+#alt-read{white-space:nowrap;font-weight:650;color:#8e4c19;font-variant-numeric:tabular-nums}
+
+.controls-card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:138px minmax(0,1fr);gap:14px;align-items:center}
+#dial{width:100%;height:auto;display:block}
+.read-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#clock-text{font-size:28px;font-weight:700;color:#10303c;font-variant-numeric:tabular-nums;line-height:1.1}
+#lit-badge{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e5ecea;color:#47626b}
+#lit-badge.has-sun{background:#fce7d2;color:#b14512}
+#dir-text{font-size:13.5px;color:var(--muted);margin:4px 0 10px}
+
+input[type=range]{width:100%;height:34px;accent-color:#145668;cursor:pointer}
+.quick-times{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:4px}
+.quick-times button{padding:7px 6px;border-radius:7px;border:1px solid #c5d4d0;background:#f5f8f6;color:#1f4350;font-size:13px;font-weight:600}
+.quick-times button[aria-pressed=true]{background:#f7cf86;border-color:#d8a34b;color:#112731}
+
+.explain-det{margin-top:12px;background:#f2f5f3;border:1px solid #d4dfdc;border-radius:10px;padding:11px 14px;font-size:13.5px;color:#2c4852}
+.explain-det summary{cursor:pointer;font-weight:650;color:#154c5d}
+.explain-det p{margin-top:8px;line-height:1.72}
+
+/* Part 3: Mini Self-check */
+.quiz-card{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.quiz-card h3{font-size:16px;color:#123340;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.quiz-card h3 span{font-size:11.5px;padding:2px 7px;border-radius:4px;background:#f9ebd7;color:#9b4514}
+.quiz-card>p{font-size:14px;color:var(--muted);margin-bottom:12px}
+.q-opts{display:flex;flex-direction:column;gap:8px}
+.q-opts button{width:100%;justify-content:flex-start;text-align:left;padding:10px 12px;border-radius:9px;border:1px solid #c7d5d1;background:#fff;color:#1a3c48;font-size:14px;line-height:1.5;gap:10px}
+.q-opts button b{width:24px;height:24px;border-radius:50%;background:#e6eff2;color:#145566;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.q-opts button.ok{background:#e5f5ec;border-color:#4ea57f;color:#125a3e}
+.q-opts button.ok b{background:#1e8a5f;color:#fff}
+.q-opts button.bad{background:#fff0e5;border-color:#df8d61;color:#8e2f12}
+.q-opts button.bad b{background:#c84524;color:#fff}
+#q-fb{margin-top:11px;font-size:13.5px;line-height:1.68;padding:10px 12px;border-radius:8px;display:none}
+#q-fb.show{display:block}
+#q-fb.ok{background:#ecf7f1;color:#15583d;border:1px solid #8bd0b0}
+#q-fb.bad{background:#fff3ea;color:#682a14;border:1px solid #e6a685}
+
+.foot-note{margin-top:18px;text-align:center;font-size:12px;color:#60777e;line-height:1.7}
+
+@media(max-width:480px){
+ .controls-card{grid-template-columns:1fr;gap:10px}
+ #dial{max-width:152px;margin:0 auto}
+ .hero{padding:16px 14px 20px}
+ .studio{padding:18px 14px 24px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+ <header class="hero">
+  <div class="kicker"><span>北京工业大学 · 建筑环境学</span><span>《建筑环境100问》P15</span></div>
+  <h1><b>Q14</b>北窗也能晒到太阳吗？</h1>
+  <p class="hero-sub">薛鹏 曹彬 简毅文 主编 · 先看 58 秒情景动画短片，再下滑亲手拖动太阳做北窗光斑实验。</p>
+
+  <div class="video-box">
+   <video id="q14-video" controls playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-orientation="portraint" preload="metadata" poster="media/q14-poster.webp">
+    <source src="media/q14.mp4" type="video/mp4">
+    当前浏览器不支持 HTML5 视频播放。
+   </video>
+   <div class="video-bar">
+    <span class="video-meta">情景动画短片 · <span id="v-dur">00:58</span>（北京夏至真太阳时）</span>
+    <button class="cta-lab" id="jump-lab" type="button">亲手做北窗实验 ↓</button>
+   </div>
+  </div>
+
+  <details class="cues-box" open>
+   <summary><span>对白分段跳转（点击任意一句直接定位）</span><small>10 段对白</small></summary>
+   <div class="cues-list" id="cues-list"></div>
+  </details>
+ </header>
+
+ <main class="studio" id="lab-section">
+  <div class="sec-head">
+   <h2>Q14 北窗实验 <span>北京 · 真太阳时</span></h2>
+   <div class="season-seg" role="group" aria-label="选择节气">
+    <button type="button" data-season="172" aria-pressed="true">夏至</button>
+    <button type="button" data-season="355" aria-pressed="false">冬至</button>
+   </div>
+  </div>
+
+  <div class="room-card">
+   <div class="room-canvas-wrap">
+    <canvas id="room-cv" width="1152" height="648" role="img" aria-label="面向北窗的客厅与地板光斑"></canvas>
+   </div>
+   <div class="room-bar">
+    <span id="stage-guide">观察左侧地板与家具上的亮斑。</span>
+    <span id="alt-read">高度角 14.8°</span>
+   </div>
+  </div>
+
+  <div class="controls-card">
+   <svg id="dial" viewBox="0 0 156 124" role="img" aria-label="太阳方位与北窗法线示意图"></svg>
+   <div>
+    <div class="read-top">
+     <strong id="clock-text">06:00</strong>
+     <span id="lit-badge" class="has-sun">可受直射</span>
+    </div>
+    <p id="dir-text">东北 · 方位角 71.6°</p>
+    <input id="clock-slider" type="range" min="240" max="1200" step="5" value="360" aria-label="拖动改变真太阳时">
+    <div class="quick-times">
+     <button type="button" data-t="360" aria-pressed="true">06:00 清晨</button>
+     <button type="button" data-t="720" aria-pressed="false">12:00 正午</button>
+     <button type="button" data-t="1080" aria-pressed="false">18:00 傍晚</button>
+    </div>
+   </div>
+  </div>
+
+  <details class="explain-det">
+   <summary>北窗何时能受到直射？（原理解析）</summary>
+   <p>假设窗户正朝北且窗外无遮挡：当太阳位于地平线上方，且方位角处于正东以北（0°–90°）或正西以北（270°–360°）时，阳光即可斜照进入北窗。北京夏至清晨从东北升起、傍晚从西北落下，因此早晚两时段北窗可受直射，正午太阳转至正南则无直射；冬至全天太阳都在南侧天空运行，北窗全天无直射光。</p>
+  </details>
+
+  <section class="quiz-card" aria-label="随堂自测">
+   <h3><span>随堂检验</span>做完实验测一测</h3>
+   <p>北京夏至（6 月 21 日）晴天，一扇无遮挡的正北向客厅窗户，在哪些时段可能看到太阳直射光斑？</p>
+   <div class="q-opts" id="q-opts">
+    <button type="button" data-ans="0"><b>A</b><span>仅正午 12:00 前后太阳最高时</span></button>
+    <button type="button" data-ans="1"><b>B</b><span>清晨日出后（东北方）与傍晚日落前（西北方）</span></button>
+    <button type="button" data-ans="2"><b>C</b><span>全年任何时刻都绝对不可能照进北窗</span></button>
+   </div>
+   <div id="q-fb" role="status"></div>
+  </section>
+
+  <p class="foot-note">北京工业大学《建筑环境学》优质本科课程 · 数字化教材微课样章<br>画面按教学几何模型推演，用于原理解析，不代表实测照度。</p>
+ </main>
+</div>
+
+<script>
+/* Solar geometry for a geometric, unobscured horizon.
+   Basis at observer: east (+X), up (+Y), south (+Z). No civil-time assumptions.
+   Daily declination: USNO, Computing Approximate Solar Coordinates. */
+const Sun = (function(){
+  'use strict';
+  const R = Math.PI/180, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const mod=(v,m)=>((v % m)+m)%m;
+  const seasons = {79:'三月分点',172:'六月至日',266:'九月分点',355:'十二月至日'};
+  const places = {
+    bj:{label:'北京',lat:39.871111,lon:116.4775,zone:8},
+    syd:{label:'悉尼',lat:-33.8688,lon:151.2093,zone:10},
+    arctic:{label:'北极点',lat:90},
+    high:{label:'北纬 78°',lat:78},
+    eq:{label:'赤道',lat:0}
+  };
+  const dayDate=d=>new Date(Date.UTC(2026,0,d,12));
+  const dateText=d=>{const a=dayDate(d);return (a.getUTCMonth()+1)+' 月 '+a.getUTCDate()+' 日'};
+  function ephemeris(d){
+    const D=(dayDate(d).getTime()-Date.UTC(2000,0,1,12))/86400000;
+    const g=(357.529+0.98560028*D)*R, q=mod(280.459+0.98564736*D,360);
+    const L=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*R;
+    const e=(23.439-0.00000036*D)*R;
+    const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R;
+    const dec=Math.asin(Math.sin(e)*Math.sin(L))/R;
+    // At the four textbook instants, idealize to exact equinox/solstice declination.
+    const delta = d===79||d===266?0:d===172?23.44:d===355?-23.44:dec;
+    return {delta,raw:dec,eq:(mod(q-ra+180,360)-180)*4};
+  }
+  function position(lat,delta,t){
+    const f=lat*R,d=delta*R,h=(t/4-180)*R;
+    const sf=Math.sin(f),cf=Math.cos(f),sd=Math.sin(d),cd=Math.cos(d);
+    const east=-cd*Math.sin(h),north=cf*sd-sf*cd*Math.cos(h);
+    let up=sf*sd+cf*cd*Math.cos(h);
+    if(Math.abs(up)<1e-10)up=0;
+    const length=Math.hypot(east,north);
+    const alt=Math.atan2(up,length)/R;
+    const bearing=length<1e-9?null:mod(Math.atan2(east,north)/R,360);
+    const polar=Math.abs(lat)>89.999999;
+    const az=polar?null:bearing;
+    const shadow=up>0?length/up:null;
+    return {alt,az,bearing,polar,east,up,north,shadow,h:t/4-180,t,
+      shadowAz:az===null||up<=0?null:mod(az+180,360)};
+  }
+  function day(lat,n) {
+    const {delta,eq,raw}=ephemeris(n);
+    const at=t=>position(lat,delta,t);
+    const min=at(0).alt,max=at(720).alt;
+    const eps=1e-7;
+    let type='normal',rise=null,set=null,hours;
+    if(Math.abs(max)<eps&&Math.abs(min)<eps){type='horizon';hours=0}
+    else if(min>=-eps){type='polarDay';hours=24}
+    else if(max<=eps){type='polarNight';hours=0}
+    else {
+      const ah=Math.acos(clamp(-Math.tan(lat*R)*Math.tan(delta*R),-1,1))/R;
+      rise=720-4*ah;set=720+4*ah;hours=ah/7.5;
+    }
+    return {delta,raw,lat,n,eq,min,max,at,type,rise,set,hours,
+      riseAz:rise==null?null:at(rise).az,setAz:set==null?null:at(set).az};
+  }
+  function time(t){
+    if(t==null||!Number.isFinite(t))return '—';
+    t=Math.round(t); return [Math.floor(t/60),t%60].map(s=>String(s).padStart(2,'0')).join(':');
+  }
+  function num(v,n=1){return (Math.abs(v)<0.5/Math.pow(10,n)?0:v).toFixed(n).replace('-','−')}
+  function deg(v,n=1){return v==null?'—':num(v,n)+'°'}
+  function azText(v,n=1){return v==null?'—':deg(mod(+v.toFixed(n),360),n)}
+  function dir(a){
+    if(a==null)return '—';
+    const b=mod(a,360),k=Math.floor(b/90),offset=b-k*90;
+    if(Math.abs(b-90*Math.round(b/90))<.05)return ['正北','正东','正南','正西'][Math.round(b/90)%4];
+    if(Math.abs(offset-45)<=10)return ['东北','东南','西南','西北'][k];
+    return (offset<45?['北偏东','东偏南','南偏西','西偏北']:['东偏北','南偏东','西偏南','北偏西'])[k];
+  }
+  function quadrant(a){
+    if(a==null)return '—';
+    a=mod(a,360);if(Math.abs(a-90*Math.round(a/90))<0.05)return dir(a);
+    return ['东北','东南','西南','西北'][Math.floor(a/90)];
+  }
+  function latText(a,n=1){return Math.abs(a)<0.000001?'赤道 0°':deg(Math.abs(a),n)+(a>0?' N':' S')}
+  function shadowText(a,height=1) {
+    if(a.shadow==null)return a.up===0?'临界':'无直射';
+    const l=a.shadow*height;
+    return l>=1000?num(l/1000,2)+' km':num(l,l<10?2:1)+' m';
+  }
+  // Profile of parallel rays on a facade-normal section. The roof is infinite across its width.
+  function eave(s,face,depth,height=3){
+    const incidence=s.east*Math.sin(face*R)+s.north*Math.cos(face*R);
+    let type=s.polar?'pole':s.up<=0?'below':incidence<=1e-8?'back':'light';
+    if(type!=='light')return {type,incidence,drop:null,angle:null,covered:null,lit:0};
+    const slope=s.up/incidence,angle=Math.atan(slope)/R,drop=depth*slope;
+    const covered=clamp(drop,0,height);
+    return {type,incidence,slope,drop,angle,covered,lit:height-covered,limit:height/slope};
+  }
+  return {R,places,seasons,eave,dayDate,dateText,ephemeris,position,day,time,num,deg,azText,dir,quadrant,latText,shadowText,clamp,mod};
+})();
+
+const Q14Data={"cam":{"eye":[0,-5.420000076293945,2.880000114440918],"look":[0,2.619999885559082,0.8100000023841858],"focal":0.7913888825310601,"clock":[3.029,2.463,2.03],"glass":2.66},"map":{"172":["250","250","250","255","260","265","270","275","280","285","290","295","300","305","310","315","320","325","330","335","340","345","350","355","360","365","370","375","380","385","390","395","400","405","410","415","420","425","430","435","440","445","450","455","460","465","470","475","480","485","540","540","540","540","540","540","540","540","540","540","540","540","540","540","540","540","540","600","600","600","600","600","600","600","600","600","600","600","660","660","660","660","660","660","660","660","660","660","660","660","720","720","720","720","720","720","720","720","720","720","720","720","720","780","780","780","780","780","780","780","780","780","780","780","780","840","840","840","840","840","840","840","840","840","840","840","840","900","900","900","900","900","900","900","900","900","900","900","900","900","900","900","900","955","960","965","970","975","980","985","990","995","1000","1005","1010","1015","1020","1025","1030","1035","1040","1045","1050","1055","1060","1065","1070","1075","1080","1085","1090","1095","1100","1105","1110","1115","1120","1125","1130","1135","1140","1145","1150","1155","1160","1165","1170","1175","1180","1185","1190","1190","1190"],"355":["w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w300","w390","w390","w390","w390","w390","w390","w390","w390","w390","w390","w400","w400","w410","w410","w420","w420","w430","w430","w440","w450","w450","w450","w460","w460","w460","w480","w480","w480","w480","w480","w510","w510","w510","w510","w510","w510","w540","w540","w540","w540","w540","w540","w540","w540","w540","w600","w600","w600","w600","w600","w600","w600","w600","w600","w600","w600","w600","w660","w660","w660","w660","w660","w660","w660","w660","w660","w660","w660","w660","w720","w720","w720","w720","w720","w720","w720","w720","w720","w720","w720","w720","w780","w780","w780","w780","w780","w780","w780","w780","w780","w780","w780","w780","w840","w840","w840","w840","w840","w840","w840","w840","w840","w840","w840","w840","w900","w900","w900","w900","w900","w900","w900","w900","w900","w930","w930","w930","w930","w930","w930","w960","w960","w960","w960","w960","w980","w980","w980","w990","w990","w1000","w1000","w1010","w1010","w1020","w1020","w1030","w1030","w1040","w1040","w1050","w1050","w1050","w1050","w1050","w1050","w1050","w1050","w1050","w1050","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140","w1140"]},"cues":[{"role":"女儿","start":1.708,"end":6.638,"text":"爸爸，咱家这扇窗朝北，早晨怎么也晒到太阳了？"},{"role":"爸爸","start":6.958,"end":11.988,"text":"咱们在北京。你猜，夏至这天，太阳从哪边升起来？"},{"role":"女儿","start":12.458,"end":14.228,"text":"我猜，是正东吧？"},{"role":"爸爸","start":14.833,"end":22.383,"text":"看，夏至这天，太阳从东北方升起。面向北窗，东边就在你的右手边。"},{"role":"爸爸","start":22.75,"end":29.14,"text":"早上六点，阳光从右前方斜着照进来，在地板上留下一块亮斑。"},{"role":"女儿","start":29.5,"end":34.84,"text":"咦，快到中午，太阳明明更高了，亮斑怎么不见了？"},{"role":"爸爸","start":35.167,"end":41.197,"text":"再看看方向。正午，太阳在南边，阳光就照不进北窗了。"},{"role":"女儿","start":41.5,"end":46.01,"text":"那傍晚呢？太阳转到西北边，光就从左边照进来，对吗？"},{"role":"爸爸","start":46.292,"end":51.542,"text":"答对了！阳光能不能照进北窗，得先看太阳在哪一侧。"},{"role":"女儿","start":52.042,"end":55.312,"text":"要是换成冬至，北窗还能晒到太阳吗？"}],"durationText":"00:58"};
+(()=>{
+ const video=document.getElementById('q14-video');
+ const cuesEl=document.getElementById('cues-list');
+ const jumpBtn=document.getElementById('jump-lab');
+ const labSec=document.getElementById('lab-section');
+
+ // Render clickable synced dialogue script
+ const fmtSec=s=>{const m=Math.floor(s/60),r=Math.floor(s%60);return String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')};
+ cuesEl.innerHTML=Q14Data.cues.map((c,i)=>
+  '<button type="button" class="cue" data-cue="'+i+'"><b>'+c.role+'</b><span>'+c.text+'</span><time>'+fmtSec(c.start)+'</time></button>'
+ ).join('');
+ const cueBtns=[...cuesEl.querySelectorAll('.cue')];
+ cuesEl.addEventListener('click',e=>{
+  const b=e.target.closest('[data-cue]');if(!b)return;
+  const c=Q14Data.cues[+b.dataset.cue];
+  try{video.currentTime=c.start;video.play().catch(()=>{})}catch{}
+ });
+ video.addEventListener('timeupdate',()=>{
+  const t=video.currentTime;
+  cueBtns.forEach((b,i)=>{
+   const c=Q14Data.cues[i];
+   b.classList.toggle('on',t>=c.start-0.15&&t<=c.end+0.25);
+  });
+ });
+ video.addEventListener('ended',()=>{
+  jumpBtn.classList.remove('pulse');void jumpBtn.offsetWidth;jumpBtn.classList.add('pulse');
+  jumpBtn.textContent='短片已看完 · 点击做北窗实验 ↓';
+ });
+ jumpBtn.addEventListener('click',()=>{
+  try{video.pause()}catch{}
+  labSec.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+
+ // North-Window Interactive Studio (132 frames + exact projected wall clock)
+ let season=172,pos=360;
+ const cv=document.getElementById('room-cv'),ctx=cv.getContext('2d',{alpha:false});
+ const dial=document.getElementById('dial');
+ const slider=document.getElementById('clock-slider');
+ const clockText=document.getElementById('clock-text');
+ const litBadge=document.getElementById('lit-badge');
+ const dirText=document.getElementById('dir-text');
+ const guideEl=document.getElementById('stage-guide');
+ const altEl=document.getElementById('alt-read');
+ const imgCache=new Map();
+
+ function project(p){
+  const cam=Q14Data.cam;
+  const x=p[0]-cam.eye[0],y=p[1]-cam.eye[1],z=p[2]-cam.eye[2];
+  const a=Math.atan2(cam.look[2]-cam.eye[2],cam.look[1]-cam.eye[1]);
+  const f=1920*cam.focal/(y*Math.cos(a)+z*Math.sin(a));
+  return [960+x*f,540-(z*Math.cos(a)-y*Math.sin(a))*f];
+ }
+ function getPlate(key){
+  let im=imgCache.get(key);
+  if(!im){
+   im=new Image();im.decoding='async';im.src='media/win/'+key+'.webp';
+   imgCache.set(key,im);
+   if(imgCache.size>28)imgCache.delete(imgCache.keys().next().value);
+  }
+  return im;
+ }
+ function preloadNear(d,t){
+  const arr=Q14Data.map[d];if(!arr)return;
+  const idx=(t-240)/5;
+  for(const off of [-2,-1,1,2]){
+   const k=arr[idx+off];if(k&&!imgCache.has(k))getPlate(k);
+  }
+ }
+ function paintFrame(key,moment){
+  const im=getPlate(key);
+  cv.dataset.plate=key;cv.dataset.time=moment;
+  const draw=()=>{
+   if(cv.dataset.plate!==key||+cv.dataset.time!==moment)return;
+   ctx.setTransform(cv.width/1920,0,0,cv.height/1080,0,0);
+   ctx.imageSmoothingQuality='high';
+   ctx.drawImage(im,0,0,1920,1080);
+   const [a,b,d]=Q14Data.cam.clock,o=project(Q14Data.cam.clock);
+   for(const [u,l,w] of [[moment*Math.PI/360,.141,6.1],[moment*Math.PI/30,.211,4.2]]){
+    const p=project([a+l*Math.sin(u),b,d+l*Math.cos(u)]);
+    ctx.lineWidth=w;ctx.strokeStyle='#36271d';ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...o);ctx.lineTo(...p);ctx.stroke();
+   }
+   ctx.fillStyle='#c68844';ctx.beginPath();ctx.arc(...o,5.8,0,Math.PI*2);ctx.fill();
+   cv.dataset.drawn=key;
+  };
+  if(im.complete&&im.naturalWidth)draw();
+  else im.addEventListener('load',draw,{once:true});
+ }
+ function renderLab(){
+  const s=Sun.day(Sun.places.bj.lat,season).at(pos);
+  const visible=s.up>1e-7,direct=visible&&s.north>1e-7;
+  const key=Q14Data.map[season][(pos-240)/5];
+  slider.value=pos;
+  clockText.textContent=Sun.time(pos);
+  litBadge.textContent=direct?'可受直射':visible?'无直射光':'地平线下';
+  litBadge.classList.toggle('has-sun',direct);
+  dirText.textContent=visible?Sun.quadrant(s.az)+' · 方位角 '+Sun.deg(s.az):'地平线下 · 高度角 '+Sun.deg(s.alt);
+  altEl.textContent='高度角 '+Sun.deg(s.alt);
+  const side=s.east>0?'左侧':'右侧';
+  guideEl.textContent=direct?(s.north<.09||s.up<.069?'光线接近水平或贴近窗面，窗框可能挡住光线。':'观察'+side+'地板与家具上的亮斑。'):
+   !visible?'太阳在地平线下，北窗没有直射光。':
+   season===355?'北京冬至，太阳全天在南侧运行，北窗没有直射光。':'正午太阳位于南侧天空，直射光照不进北窗。';
+
+  // Compass dial SVG
+  const a=(s.az??0)*Sun.R,e=Math.sin(a),n=Math.cos(a),x=78+e*43,y=62-n*43,u=direct?'#a55417':'#446273';
+  dial.innerHTML='<circle cx="78" cy="62" r="43" fill="#faf9f1" stroke="#92a7a9"/><path d="M35 62a43 43 0 0 1 86 0Z" fill="#f7dfb4" opacity=".78"/>'+
+   '<path d="M35 62h86M78 19v86" stroke="#8c9d99" stroke-width=".9" stroke-dasharray="3 3"/>'+
+   '<g fill="#173946" font-size="12" text-anchor="middle"><text x="78" y="13">北</text><text x="78" y="120">南</text><text x="135" y="66">东</text><text x="21" y="66">西</text></g>'+
+   '<path d="M50 62h13m30 0h13" stroke="#1b4854" stroke-width="5"/><path d="M63 61h30m-30 3h30" stroke="#527a7b"/>'+
+   (visible?'<path d="M'+x+' '+y+' L78 62" stroke="'+u+'" stroke-width="1.6" '+(direct?'':'stroke-dasharray="4 3"')+'/>'+
+    (direct?'<path d="M78 62l'+(-e*30)+' '+(n*30)+'" stroke="#ca650d" stroke-width="3"/><path d="m-7 -3 8 3-8 3" fill="none" stroke="#ae5008" stroke-width="2" transform="translate('+(78-e*30)+' '+(62+n*30)+') rotate('+(s.az+90)+')"/>':'')+
+    '<circle cx="'+x+'" cy="'+y+'" r="10" fill="#f4bc4d66"/><circle cx="'+x+'" cy="'+y+'" r="5.2" fill="#f9ac31" stroke="#ad5714"/>':'')+
+   '<circle cx="78" cy="62" r="2.4" fill="#183941"/>';
+
+  paintFrame(key,pos);
+  preloadNear(season,pos);
+  document.querySelectorAll('[data-season]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.season===season));
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===pos));
+ }
+
+ slider.addEventListener('input',()=>{pos=+slider.value;renderLab()});
+ document.querySelectorAll('[data-season]').forEach(b=>b.addEventListener('click',()=>{season=+b.dataset.season;renderLab()}));
+ document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{pos=+b.dataset.t;renderLab()}));
+ // Warm cache for the three signature instants
+ for(const k of ['360','720','1080','w720'])getPlate(k);
+ renderLab();
+
+ // Mini quiz check
+ const fb=document.getElementById('q-fb'),opts=[...document.querySelectorAll('#q-opts button')];
+ const reasons=[
+  '常见误区：正午 12:00 太阳虽最高，但在北京正午太阳位于正南方，被北墙挡在屋后，北窗反而没有直射光。请把上方滑杆拖到 12:00 验证。',
+  '判断准确！北京夏至清晨太阳从东北方升起（光斑落左侧），傍晚从西北方落下（光斑落右侧），这两个时段北窗都能晒到直射阳光。',
+  '常见误区：把“正午太阳在南边”误推广成了“全天太阳都在南边”。夏半年早晚太阳会越过正东/正西进入北侧天空。'
+ ];
+ opts.forEach(b=>b.addEventListener('click',()=>{
+  const k=+b.dataset.ans,ok=k===1;
+  opts.forEach((x,i)=>{x.classList.toggle('ok',i===1);x.classList.toggle('bad',i===k&&!ok)});
+  fb.className='show '+(ok?'ok':'bad');
+  fb.innerHTML='<strong>'+(ok?'回答正确！':'答错了，正确答案是 B：')+'</strong>'+reasons[k];
+ }));
+})();
+</script>
+</body>
+</html>
